@@ -331,7 +331,7 @@
     <p class="eyebrow">Meta ads &middot; Phone calls</p>
     <h1>Halcyon Pain Management</h1>
     <p class="prose">Call advertising across both Halcyon ad accounts &mdash; what went out, how many patients dialled,
-      and what each call cost. Figures pulled from Meta on 30 November 2026, 8:45 am IST, and reconciled to the rupee against each
+      and what each call cost. Figures pulled from Meta on 1 December 2026, 8:45 am IST, and reconciled to the rupee against each
       account&rsquo;s own daily totals.</p>
     <div class="sub">
       <span><b>Pallavi Halcyon</b> &nbsp;1999324147481098</span>
@@ -537,7 +537,7 @@
 </div>
 
 <script>
-/* ---- Baked figures. Meta Ads API, pulled 30 Nov 2026, 8:45 am IST. -----
+/* ---- Baked figures. Meta Ads API, pulled 1 Dec 2026, 8:45 am IST. -----
    DAILY row: [day, a1CallSpend, a1Calls, a1WebSpend, a1WebLeads,
                a2CallSpend, a2Calls, impressions, reachSum, linkClicks]
    a1 = Pallavi Halcyon (1999324147481098), a2 = Pallavi Kiran (694358492762548)
@@ -675,7 +675,8 @@ const DAILY_NOV=[
 [26,0,0,0,0,0,0,0,0,0],
 [27,0,0,0,0,0,0,0,0,0],
 [28,0,0,0,0,0,0,0,0,0],
-[29,0,0,0,0,0,0,0,0,0]
+[29,0,0,0,0,0,0,0,0,0],
+[30,0,0,0,0,0,0,0,0,0]
 ];
 
 /* campaign rows: [name, account(1|2), daysLive, spend, callsPlaced, calls20s, calls60s].
@@ -881,7 +882,7 @@ const MONTHS={
   },
 
   nov:{
-    id:"nov", label:"November 2026", short:"Nov", range:"1&ndash;29 Nov 2026", days:29, partial:true,
+    id:"nov", label:"November 2026", short:"Nov", range:"1&ndash;30 Nov 2026", days:30, partial:false,
     spend:10594.70, calls:60, callSpend:5245.18, cpc:87.42,
     webSpend:5349.52, webLeads:69,
     impressions:115097, clicks:523,
@@ -891,7 +892,7 @@ const MONTHS={
     webWord:"Non-call results", webSpendWord:"Non-call spend", legendWord:"non-call campaigns",
     webFoot:"All non-call campaigns", webFootCount:"mixed",
     dayWebSpendCol:"Non-call spend", dayWebCountCol:"Non-call results",
-    partNote:"<strong>Nothing is running.</strong> The last day either account delivered was <strong>5 November</strong>; on 30 November every campaign on both ad accounts is paused or archived, and 24 of the month's 29 days show no delivery at all. Both accounts are open and have a payment method on file, so this is a set of pauses, not a billing block: the Enquiry LP was switched off on 2 November and the three <em>Daily 500</em> call campaigns on the 4th, after which a new WhatsApp campaign carried the 4th and 5th alone. One campaign was switched back on for eleven days &mdash; <em>ABO | Calls | 7788 + 7272 + 9490</em>, active from 7 to 18 November &mdash; and served nothing in that time. Three WhatsApp conversations are dated the 6th, after delivery stopped; they are late attribution, not new delivery.",
+    partNote:"<strong>Nothing is running.</strong> The last day either account delivered was <strong>5 November</strong>; at the close of the month every campaign on both ad accounts is paused or archived, and 25 of the month's 30 days show no delivery at all. Both accounts are open and have a payment method on file, so this is a set of pauses, not a billing block: the Enquiry LP was switched off on 2 November and the three <em>Daily 500</em> call campaigns on the 4th, after which a new WhatsApp campaign carried the 4th and 5th alone. One campaign was switched back on for eleven days &mdash; <em>ABO | Calls | 7788 + 7272 + 9490</em>, active from 7 to 18 November &mdash; and served nothing in that time. Three WhatsApp conversations are dated the 6th, after delivery stopped; they are late attribution, not new delivery.",
     chartIntro:"Five days of delivery and then a flat line. The orange band on the 4th and 5th is the new WhatsApp "+
       "campaign, which is not a call ad and not a website-lead ad &mdash; its result is a messaging conversation. The "+
       "Pallavi Kiran bar is absent all month: that account has not spent since 9 October. Hover any day to read all three "+
@@ -899,7 +900,7 @@ const MONTHS={
     findingTitle:"Five days of calls, at the dearest price on this report",
     phases:[
       {win:"October, whole month", big:"&#8377;69.45", det:"1,834 calls on &#8377;1,27,364 &mdash; 59 calls a day"},
-      {win:"1&ndash;29 November", big:"&#8377;87.42", det:"60 calls on &#8377;5,245 &mdash; 2 calls a day"}
+      {win:"November, whole month", big:"&#8377;87.42", det:"60 calls on &#8377;5,245 &mdash; 2 calls a day"}
     ],
     findingBody:
       "<p class='prose'>The three <em>Daily 500</em> call campaigns ran 1&ndash;4 November and bought <strong>60 calls at "+

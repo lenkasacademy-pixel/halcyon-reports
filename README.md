@@ -38,7 +38,8 @@ read off that month's own `DAILY_*` rows at load, so it cannot drift from them.
 
 ## Snapshot
 
-Frozen **30 Nov 2026, 8:45 am IST**, data window **1 Aug – 29 Nov 2026**.
+Frozen **1 Dec 2026, 8:45 am IST**, data window **1 Aug – 30 Nov 2026** — all four
+months now complete and settled.
 
 > **Nothing is running on either account.** The last day either ad account
 > delivered was **5 November**. As of 30 November every campaign on both accounts
@@ -124,7 +125,7 @@ Pallavi Kiran went quiet after the 9th and neither account delivered on
 Pallavi Kiran's `Calls | ABO | Hyderabad | Ara + Top Performers`: ₹10,486 over
 four days, 83 calls, ₹126.34 each.
 
-**November (1–29).** Five delivering days. The three *Daily 500* call campaigns
+**November (1–30, complete).** Five delivering days. The three *Daily 500* call campaigns
 bought 60 calls at **₹87.42**, the dearest window on the page, then stopped. A new
 WhatsApp campaign spent ₹4,160.90 on the 4th and 5th for **56 messaging
 conversations at ₹74.30** — a cheaper contact than a call, and a different one.
