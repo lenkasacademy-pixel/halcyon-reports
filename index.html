@@ -16,6 +16,7 @@
     --rule-soft:    #ebeff2;
     --baseline:     #c3ccd3;
     --s1:           #2a78d6;
+    --s4:           #7a52c9;
     --s1-wash:      rgba(42,120,214,0.10);
     --s2:           #eb6834;
     --s3:           #1baf7a;
@@ -41,6 +42,7 @@
       --rule-soft:    #1f2428;
       --baseline:     #394147;
       --s1:           #3987e5;
+    --s4:           #9272e0;
       --s1-wash:      rgba(57,135,229,0.16);
       --s2:           #d95926;
       --s3:           #199e70;
@@ -66,6 +68,7 @@
     --rule-soft:    #1f2428;
     --baseline:     #394147;
     --s1:           #3987e5;
+    --s4:           #9272e0;
     --s1-wash:      rgba(57,135,229,0.16);
     --s2:           #d95926;
     --s3:           #199e70;
@@ -329,7 +332,7 @@
     <p class="eyebrow">Meta ads &middot; Phone calls</p>
     <h1>Halcyon Pain Management</h1>
     <p class="prose">Call advertising across both Halcyon ad accounts &mdash; what went out, how many patients dialled,
-      and what each call cost. Figures pulled from Meta on 29 September 2026, 11:15 am IST, and reconciled to the rupee against each
+      and what each call cost. Figures pulled from Meta on 20 December 2026, 8:00 am IST, and reconciled to the rupee against each
       account&rsquo;s own daily totals.</p>
     <div class="sub">
       <span><b>Pallavi Halcyon</b> &nbsp;1999324147481098</span>
@@ -344,6 +347,12 @@
     </button>
     <button class="tab" role="tab" id="tab-sep" aria-controls="report" data-month="sep" aria-selected="false" tabindex="-1">
       September <span class="t-sub"></span>
+    </button>
+    <button class="tab" role="tab" id="tab-oct" aria-controls="report" data-month="oct" aria-selected="false" tabindex="-1">
+      October <span class="t-sub"></span>
+    </button>
+    <button class="tab" role="tab" id="tab-nov" aria-controls="report" data-month="nov" aria-selected="false" tabindex="-1">
+      November <span class="t-sub"></span>
     </button>
   </div>
 
@@ -524,7 +533,7 @@
 </div>
 
 <script>
-/* ---- Baked figures. Meta Ads API, pulled 29 Sep 2026, 11:15 am IST. -----
+/* ---- Baked figures. Meta Ads API, pulled 20 Dec 2026, 8:00 am IST. ------
    DAILY row: [day, a1CallSpend, a1Calls, a1WebSpend, a1WebLeads,
                a2CallSpend, a2Calls, impressions, reachSum, linkClicks]
    a1 = Pallavi Halcyon (1999324147481098), a2 = Pallavi Kiran (694358492762548) */
@@ -564,40 +573,107 @@ const DAILY_AUG=[
 ];
 
 const DAILY_SEP=[
-[1,3907.49,69,1971.36,9,5788.67,85,145777,107241,592],
-[2,3297.31,46,1390.22,1,6521.43,86,143752,105594,449],
-[3,3548.24,57,761.77,5,6442.63,95,146408,106893,450],
-[4,2450.28,52,0,0,6672.54,96,122778,89381,345],
-[5,4376.48,61,0,0,5669.67,64,145611,108749,402],
-[6,4184.60,56,0,0,7237.45,82,150719,113603,422],
-[7,4013.25,74,0,0,6708.17,83,152047,114430,433],
-[8,4175.89,62,0,0,6119.86,66,152463,117508,409],
-[9,3267.88,55,0,0,7137.81,96,132023,98064,408],
-[10,3883.90,72,0,0,7075.25,93,151473,111821,453],
-[11,3689.65,66,0,0,7664.20,103,169110,127780,445],
-[12,3164.49,62,0,0,5633.75,81,121194,89334,381],
-[13,4211.22,65,0,0,7219.67,85,154527,114656,430],
-[14,3168.24,66,0,0,7735.00,95,154716,119352,438],
-[15,3150.18,55,0,0,5924.52,84,132910,101707,401],
-[16,3615.45,66,0,0,7005.20,84,163032,123128,463],
-[17,4477.02,63,0,0,7653.82,85,186412,139585,486],
-[18,3725.23,70,0,0,5830.92,76,143804,108074,409],
-[19,3738.79,69,0,0,6299.78,85,134185,101920,429],
-[20,3028.77,69,0,0,7708.49,87,156978,119168,371],
-[21,4139.67,62,0,0,7840.23,83,199986,156492,553],
-[22,3853.05,63,0,0,7720.79,110,187337,147060,528],
-[23,4122.29,89,0,0,7627.51,118,177697,133152,577],
-[24,47.85,10,0,0,7581.83,111,90278,67512,236],
-[25,0,1,0,0,6940.86,102,83881,63941,225],
-[26,6394.43,87,0,0,14280.24,178,269712,213582,815],
-[27,2754.21,53,0,0,11543.13,155,183903,138226,479],
-[28,4447.54,68,3974.16,11,0,0,97809,78316,976]
+  [ 1,   3907.49,  69,  1971.36,  9,   5788.67,  85, 145777, 107241,  592],
+  [ 2,   3297.31,  46,  1390.22,  1,   6521.43,  86, 143752, 105594,  449],
+  [ 3,   3548.24,  57,   761.77,  5,   6442.63,  95, 146408, 106893,  450],
+  [ 4,   2450.28,  52,     0.00,  0,   6672.54,  96, 122778,  89381,  345],
+  [ 5,   4376.48,  61,     0.00,  0,   5669.67,  64, 145611, 108749,  402],
+  [ 6,   4184.60,  56,     0.00,  0,   7237.45,  82, 150719, 113603,  422],
+  [ 7,   4013.25,  74,     0.00,  0,   6708.17,  83, 152047, 114430,  433],
+  [ 8,   4175.89,  62,     0.00,  0,   6119.86,  66, 152463, 117508,  409],
+  [ 9,   3267.88,  55,     0.00,  0,   7137.81,  96, 132023,  98064,  408],
+  [10,   3883.90,  72,     0.00,  0,   7075.25,  93, 151473, 111821,  453],
+  [11,   3689.65,  66,     0.00,  0,   7664.20, 103, 169110, 127780,  445],
+  [12,   3164.49,  62,     0.00,  0,   5633.75,  81, 121194,  89334,  381],
+  [13,   4211.22,  65,     0.00,  0,   7219.67,  85, 154527, 114656,  430],
+  [14,   3168.24,  66,     0.00,  0,   7735.00,  95, 154716, 119352,  438],
+  [15,   3150.18,  55,     0.00,  0,   5924.52,  84, 132910, 101707,  401],
+  [16,   3615.45,  66,     0.00,  0,   7005.20,  84, 163032, 123128,  463],
+  [17,   4477.02,  63,     0.00,  0,   7653.82,  85, 186412, 139585,  486],
+  [18,   3725.23,  70,     0.00,  0,   5830.92,  76, 143804, 108074,  409],
+  [19,   3738.79,  69,     0.00,  0,   6299.78,  85, 134185, 101920,  429],
+  [20,   3028.77,  69,     0.00,  0,   7708.49,  87, 156978, 119168,  371],
+  [21,   4139.67,  62,     0.00,  0,   7840.23,  83, 199986, 156492,  553],
+  [22,   3853.05,  63,     0.00,  0,   7720.79, 110, 187337, 147060,  528],
+  [23,   4122.29,  89,     0.00,  0,   7627.51, 118, 177697, 133152,  577],
+  [24,     47.85,  10,     0.00,  0,   7581.83, 111,  90278,  67512,  236],
+  [25,      0.00,   1,     0.00,  0,   6940.86, 102,  83881,  63941,  225],
+  [26,   6394.43,  87,     0.00,  0,  14280.24, 178, 269712, 213582,  815],
+  [27,   2754.21,  53,     0.00,  0,  11543.13, 155, 183903, 138226,  479],
+  [28,   4465.99,  68,  3976.85, 11,      0.00,   0,  98102,  78435,  980],
+  [29,   9214.92, 167,  2643.39, 21,      0.00,   0, 154687, 111576,  802],
+  [30,   7847.78, 116,  2968.94, 20,      0.00,   0, 136925,  98160,  763]
 ];
 
 /* campaign rows: [name, account(1|2), daysLive, spend, callsPlaced, calls20s, calls60s].
    20s/60s are not queryable fields \u2014 they are derived as
    spend / cost_per_action_type:click_to_call_native_{20s,60s}_call_connect,
    and every division lands on a whole number (asserted at build time). */
+const DAILY_OCT=[
+  [ 1,   6734.55, 122,  2887.21, 21,      0.00,   0, 126032,  93724,  720],
+  [ 2,   7220.47, 114,  2899.09, 31,      0.00,   0, 127958, 100254,  813],
+  [ 3,   8277.18, 138,  2716.15,  7,      0.00,   0, 160294, 127216,  852],
+  [ 4,   5270.02,  86,     0.00,  0,      0.00,   0,  78543,  63399,  279],
+  [ 5,   5541.28,  98,  3115.36, 15,   1254.60,  11, 129688, 103220,  692],
+  [ 6,   7388.06, 125,  2632.23,  3,   2260.52,  18, 173130, 133899,  756],
+  [ 7,   7069.89,  85,  1058.61,  7,   2448.24,  21, 141485, 111203,  618],
+  [ 8,   6283.29,  48,     0.00,  0,   3120.49,  23, 119155,  92604,  367],
+  [ 9,   6184.07,  88,  3264.32,  3,   2657.23,  21, 145737, 126963,  578],
+  [10,   2816.91,  80,  3070.58, 16,      0.00,   0,  57584,  49348,  517],
+  [11,   3026.47,  76,     0.00,  0,      0.00,   0,  37680,  31922,  186],
+  [12,   3223.22,  68,  3225.89, 14,      0.00,   0,  65529,  54102,  471],
+  [13,   2677.28,  56,  2988.61, 20,      0.00,   0,  61125,  50636,  485],
+  [14,   2900.87,  98,  2965.31,  2,      0.00,   0,  70940,  58260,  520],
+  [15,   3006.57,  81,  2983.29, 42,      0.00,   0,  69152,  56325,  508],
+  [16,    341.35,  19,   507.72,  8,      0.00,   0,  10612,   9473,   73],
+  [17,      0.00,   1,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [18,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [19,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [20,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [21,      0.00,   0,  1622.63,  0,      0.00,   0,  13042,  12406,  106],
+  [22,  13435.46, 136,  1256.01,  1,      0.00,   0, 178132, 121604,  710],
+  [23,  13206.71, 116,   787.35, 21,      0.00,   0, 194739, 137246,  604],
+  [24,   7259.78,  49,   569.61,  0,      0.00,   0, 101200,  80740,  273],
+  [25,      0.00,   1,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [26,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [27,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [28,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [29,    220.72,   7,   453.92,  0,      0.00,   0,   7528,   6733,   93],
+  [30,   1832.15,  28,  1203.12,  0,      0.00,   0,  35259,  26939,  274],
+  [31,   1706.71,  20,   937.85, 15,      0.00,   0,  31928,  26694,  221]
+];
+const DAILY_NOV=[
+  [ 1,   1551.49,  23,  1130.57,  0,      0.00,   0,  30859,  24497,  267],
+  [ 2,   1548.11,  17,    58.05, 13,      0.00,   0,  18729,  15168,   61],
+  [ 3,   1606.32,  15,     0.00,  0,      0.00,   0,  18388,  15244,   52],
+  [ 4,    539.26,   5,     0.00,  0,      0.00,   0,  29795,  26445,   83, 1949.20, 26],
+  [ 5,      0.00,   0,     0.00,  0,      0.00,   0,  17326,  15152,   60, 2211.70, 27],
+  [ 6,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0,    0.00,  3],
+  [ 7,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [ 8,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [ 9,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [10,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [11,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [12,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [13,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [14,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [15,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [16,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [17,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [18,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [19,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [20,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [21,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [22,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [23,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [24,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [25,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [26,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [27,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [28,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [29,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0],
+  [30,      0.00,   0,     0.00,  0,      0.00,   0,      0,      0,    0]
+];
 const MONTHS={
   aug:{
     id:"aug", label:"August 2026", short:"Aug", range:"1&ndash;31 Aug 2026", days:31,
@@ -659,20 +735,28 @@ const MONTHS={
   },
 
   sep:{
-    id:"sep", label:"September 2026", short:"Sep", range:"1&ndash;28 Sep 2026", days:28,
-    spend:304514.33, calls:4256, callSpend:296416.82, cpc:69.65,
-    webSpend:8097.51, webLeads:26,
-    impressions:4250522, clicks:13005,
-    reach:[700847,837451], freq:[2.37,3.09],
+    id:"sep", label:"September 2026", short:"Sep", range:"1&ndash;30 Sep 2026", days:30,
+    spend:327210.50, calls:4539, callSpend:313497.97, cpc:69.07,
+    webSpend:13712.53, webLeads:67,
+    impressions:4542427, clicks:14574,
+    reach:[800412,837451], freq:[2.44,3.09],
     daily:DAILY_SEP,
-    partNote:"Twenty-eight days, both accounts, reconciled to the paisa &mdash; the month had been held at the 22nd for six days because the Pallavi Kiran account&rsquo;s campaign rows covered only a third of its spend from the 23rd. <strong>That gap is now explained.</strong> The missing &#8377;31,741 sat in <strong>Halcyon | Calls &mdash; 4 Numbers | ABO | 22 Sep</strong>, a call campaign that was <strong>archived</strong> after the 27th, and archived campaigns drop out of Meta&rsquo;s ordinary campaign list. Pulled directly, it closes the gap: campaign rows now equal the account total on every day of the month. Meta labels it a lead campaign and leaves its results column blank, so its calls are read from Meta&rsquo;s own cost per call placed &mdash; the same method this page uses for 20- and 60-second calls &mdash; and every day divides to a whole number: 469 calls in five days. <strong>Pallavi Kiran spent nothing on the 28th</strong>; every campaign on it is now paused or archived. Pallavi Halcyon was restructured the same day: its old call campaigns paused, four new ones opened, one per clinic number, plus a new Enquiry LP website-lead campaign. 29 September is still in progress and is left out.",
+    partNote:"The full thirty days, both accounts, reconciled to the paisa on every single day. This tab "+
+      "previously stopped at the 28th. The 29th and 30th have since settled &mdash; Pallavi Halcyon only, "+
+      "because Pallavi Kiran spent nothing after the 27th and finished the month at &#8377;1,97,583.42 "+
+      "&mdash; and Meta revised the 28th up by &#8377;21.14, with no call counts moving. The month closes "+
+      "at <strong>&#8377;69.07 a call</strong>, a shade better than the &#8377;69.65 the 1&ndash;28 cut "+
+      "reported, because those last two days ran at &#8377;59.78. The &#8377;31,741 that once looked like "+
+      "a Meta data gap is still here and still explained: it sat in <strong>Halcyon | Calls &mdash; 4 "+
+      "Numbers | ABO | 22 Sep</strong>, archived after the 27th, whose calls are read from Meta&rsquo;s own "+
+      "cost per call placed because it reports no results column.",
     chartIntro:"The same three panels over the first twenty-eight days of September. Website-lead spend stops after the 3rd and "+
       "returns on the 28th with the new Enquiry LP campaign. The dip on the 24th&ndash;25th is Pallavi Halcyon stopping on its own "+
       "for two days; the 28th is Pallavi Halcyon alone, because Pallavi Kiran spent nothing. Hover any day to read all three at once.",
     findingTitle:"September is running at August's expensive rate, not its cheap one",
     phases:[
       {win:"August, whole month", big:"&#8377;59.99", det:"5,144 calls on &#8377;3,08,603 &mdash; 166 calls a day"},
-      {win:"1&ndash;28 September", big:"&#8377;69.65", det:"4,256 calls on &#8377;2,96,417 &mdash; 152 calls a day"}
+      {win:"September, whole month", big:"&#8377;69.07", det:"4,539 calls on &#8377;3,13,498 &mdash; 151 calls a day"}
     ],
     findingBody:
       "<p class='prose'>Cost per call is <strong>16% above the August average</strong>, and September is tracking "+
@@ -691,7 +775,7 @@ const MONTHS={
       "From the 28th that account is dark, and Pallavi Halcyon's call budget has moved into four per-number campaigns. "+
       "One day in they read &#8377;65.41 a call across 68 calls, from &#8377;43.29 on 8585072072 to &#8377;377.06 on "+
       "7788091092 (three calls) &mdash; far too early to judge.</p>",
-    calls20:1263, calls60:525,
+    calls20:1328, calls60:548,
     funnelNote:
       "Across the month 29.7% of calls stayed on the line past 20 seconds (August 28.1%) and 12.3% past a minute "+
       "(August 11.8%), but the minute-long call costs more: <strong>&#8377;564.60</strong> against August's &#8377;507.57. "+
@@ -711,11 +795,11 @@ const MONTHS={
       ["7788- call ads-new",1,"3&ndash;18",14596.84,132,32,8],
       ["New Leads Campaign &ndash; Copy",2,"18&ndash;23",14170.45,150,50,17],
       ["7788- call ads-new &ndash; Copy",1,"18&ndash;26",6952.13,96,28,6],
-      ["Halcyon | Calls &mdash; Core | CBO",1,"1&ndash;3",2428.18,23,6,4],
-      ["Halcyon | Call 8585072072 | TS only | All days",1,"28",1168.72,27,11,2],
-      ["Halcyon | Call 7788091092 | TS only | All days",1,"28",1131.17,3,0,0],
-      ["Halcyon | Call 7272897897 | TS+AP | All days",1,"28",1075.72,14,4,0],
-      ["Halcyon | Call 9490631010 | TS+AP | All days",1,"28",1071.93,20,5,0]
+      ["Halcyon | Call 094906 31010 | TS only | All days",1,"28&ndash;30",5455.00,117,37,10],
+      ["Halcyon | Call 7272897897 | TS+AP | All days",1,"28&ndash;30",5386.31,82,19,6],
+      ["Halcyon | Call 9490631010 | TS+AP | All days",1,"28&ndash;30",5347.17,97,17,5],
+      ["Halcyon | Call 7788091092 | TS only | All days",1,"28&ndash;30",5340.21,51,12,4],
+      ["Halcyon | Calls &mdash; Core | CBO",1,"1&ndash;3",2428.18,23,6,4]
     ],
     webTitle:"Website leads: wound down, then restarted",
     webIntro:"Two campaigns spent. LP 7788 ran only until the 3rd. On the 28th a new campaign, Enquiry LP, started "+
@@ -723,16 +807,148 @@ const MONTHS={
       "<strong>not comparable</strong> with the HContacted rows. The last row carries four conversions Meta attributed back to "+
       "a campaign that spent nothing in the window &mdash; a lagging pixel event from its August run, not new delivery.",
     campWeb:[
+      ["Halcyon | Enquiry LP | Contact-good lead | Mon&ndash;Sat 9&ndash;5","28&ndash;30",9589.18,"Contact-good lead (custom)",52],
       ["Halcyon | LP 7788 | Website Leads","1&ndash;3",4123.35,"HContacted",11],
-      ["Halcyon | Enquiry LP | Contact-good lead | Mon&ndash;Sat 9&ndash;5","28",3974.16,"Contact-good lead (custom)",11],
       ["Halcyon | LP 8585 | Website Leads","&mdash;",0,"HContacted",4]
     ],
     ageIntro:"Both accounts combined, call campaigns only. September's cheapest calls still come from under 35 &mdash; "+
       "&#8377;55.56 at 18&ndash;24 and &#8377;62.86 at 25&ndash;34, a reversal of August. The biggest single piece is "+
       "ad set level 3 camp, whose 608 calls from 25&ndash;34 cost &#8377;39.06 each; the 18&ndash;24 band comes from "+
       "New Leads Campaign, its copy and the 4 Numbers campaign running broad.",
-    age:[["18&ndash;24",17113.66,308],["25&ndash;34",74299.38,1182],["35&ndash;44",85112.34,1137],
-         ["45&ndash;54",59257.39,791],["55&ndash;64",37112.58,456],["65+",23518.14,381]]
+    age:[["18&ndash;24",17113.66,308],["25&ndash;34",80554.90,1278],["35&ndash;44",89273.52,1195],
+         ["45&ndash;54",62110.55,836],["55&ndash;64",39429.89,503],["65+",25011.90,418]]
+  },
+
+  oct:{
+    id:"oct", label:"October 2026", short:"Oct", range:"1&ndash;31 Oct 2026", days:31,
+    spend:168508.95, calls:1834, callSpend:127364.09, cpc:69.45,
+    webSpend:41144.86, webLeads:226,
+    impressions:2136472, clicks:10716,
+    reach:[855599,90931], freq:[2.34,1.46],
+    daily:DAILY_OCT,
+    partNote:"A complete month, both accounts, reconciled to the paisa on every one of the 25 delivering "+
+      "days. <strong>Cost per call barely moved &mdash; &#8377;69.45 against September&rsquo;s &#8377;69.07 "+
+      "&mdash; but almost everything underneath it did.</strong> Call volume halved, from 4,539 to 1,834, "+
+      "and the money that left the phone went to the landing page: website-lead spend went &#8377;13,713 "+
+      "&rarr; <strong>&#8377;41,145</strong>, from 4% of the month to 24% of it.",
+    chartIntro:"Three panels on one calendar. The top panel splits daily spend by account and separates the "+
+      "website-lead campaigns, which from October are a quarter of the budget; the middle panel counts calls; "+
+      "the bottom divides one by the other. Note the two gaps &mdash; nothing ran 17&ndash;20 or 25&ndash;28 "+
+      "October &mdash; and the two-day spike on the 22nd and 23rd.",
+    findingTitle:"The same price per call, for half as many calls",
+    phases:[
+      {win:"September, whole month", big:"&#8377;69.07", det:"4,539 calls on &#8377;3,13,498 &mdash; 151 calls a day"},
+      {win:"October, whole month", big:"&#8377;69.45", det:"1,834 calls on &#8377;1,27,364 &mdash; 59 calls a day"}
+    ],
+    findingBody:
+      "<p class='prose'>October is the first month where the two accounts stop behaving like a pair. "+
+      "<strong>Pallavi Kiran all but closed</strong>: it spent &#8377;11,741 across five days (5&ndash;9 Oct) "+
+      "for 94 calls and has not spent since, against &#8377;1,97,583 and 2,568 calls in September. "+
+      "Everything else on this page is now Pallavi Halcyon.</p>"+
+      "<p class='prose'>Within Pallavi Halcyon the budget moved twice. <strong>&#8377;41,145 went to the two "+
+      "Enquiry LP campaigns</strong> &mdash; 24% of the month, against 4% in September &mdash; which buy a "+
+      "custom &ldquo;Contact-good lead&rdquo; conversion, not a call, and are kept out of every per-call "+
+      "figure here. And a new consolidated campaign, <strong>Halcyon | ABO | Calls | 7788 + 7272 + 9490</strong>, "+
+      "ran 9&ndash;24 October and turned out to be the month&rsquo;s best buy by a wide margin: "+
+      "<strong>525 calls at &#8377;37.11</strong>, against &#8377;69.45 for the month. It is the cheapest "+
+      "call campaign either account has run since August&rsquo;s &#8377;19.60 Age 35+ line, and it was "+
+      "stopped on the 24th.</p>",
+    calls20:442, calls60:172,
+    funnelNote:"24.1% of October&rsquo;s calls lasted twenty seconds and 9.4% a minute &mdash; both down on "+
+      "September (29.7% and 12.1%), so the calls are getting shorter as well as fewer. The minute-long call "+
+      "now costs <strong>&#8377;740.49</strong>, against &#8377;572.08 in September and &#8377;507.57 in "+
+      "August. The consolidated <strong>ABO | Calls | 7788 + 7272 + 9490</strong> is cheapest on every step "+
+      "&mdash; &#8377;37.11 placed, &#8377;172.41 for twenty seconds, &#8377;695.81 for a minute &mdash; but "+
+      "only 5.3% of its calls reach a minute, the weakest rate of the month, so its headline flatters it in "+
+      "exactly the way August&rsquo;s Age 35+ campaign did.",
+    campCalls:[
+      ["Halcyon | Call 7788091092 | TS only | All days",1,"1&ndash;25",26258.49,277,60,31],
+      ["Halcyon | Call 7272897897 | TS+AP | All days",1,"1&ndash;24",26041.15,269,78,29],
+      ["Halcyon | Call 094906 31010 | TS only | All days",1,"1&ndash;24",25578.75,371,89,36],
+      ["Halcyon | ABO | Calls | 7788 + 7272 + 9490 | 600 each",1,"9&ndash;24",19482.72,525,113,28],
+      ["Halcyon | Call 9490631010 | TS+AP | All days",1,"1&ndash;10",14502.32,243,50,23],
+      ["Calls | ABO | Hyderabad | Ara + Top Performers",2,"6&ndash;9",10486.48,83,32,16],
+      ["Halcyon | Call 7272897897 | TS+AP | Daily 500",1,"29&ndash;31",1265.82,13,3,1],
+      ["Halcyon | Call 094906 31010 | TS only | Daily 500",1,"29&ndash;31",1255.56,19,5,3],
+      ["Halcyon | Call 7788091092 | TS only | Daily 500",1,"29&ndash;31",1238.20,23,5,1],
+      ["Kiran | Calls &mdash; 3 Numbers | ABO",2,"5",1254.60,11,7,4]
+    ],
+    webTitle:"Website leads: now a quarter of the budget",
+    webIntro:"Both campaigns optimise the same custom conversion (&ldquo;Contact-good lead&rdquo;), so for "+
+      "once these two counts <strong>are</strong> comparable with each other &mdash; but not with a call, "+
+      "and none of this spend is in any per-call figure above. At &#8377;182.06 a lead this is now the "+
+      "single largest line on the account.",
+    campWeb:[
+      ["Halcyon | Enquiry LP | Contact-good lead | Mon&ndash;Sat 9&ndash;5","1&ndash;24",38549.97,"Contact-good lead (custom)",211],
+      ["Halcyon | Enquiry LP | Contact-good lead | Daily 1000","29&ndash;31",2594.89,"Contact-good lead (custom)",15]
+    ],
+    ageIntro:"Both accounts combined, call campaigns only. October keeps September&rsquo;s shape &mdash; "+
+      "the middle bands buy the most calls &mdash; but every band got dearer as volume fell. The 18&ndash;24 "+
+      "band is tiny now (&#8377;2,209, 22 calls) because it came almost entirely from the Pallavi Kiran "+
+      "campaigns that stopped on the 9th.",
+    age:[["18&ndash;24",2209.41,22],["25&ndash;34",45638.86,657],["35&ndash;44",32218.64,468],
+         ["45&ndash;54",21945.12,298],["55&ndash;64",15363.67,217],["65+",9987.65,172]]
+  },
+
+  nov:{
+    id:"nov", label:"November 2026", short:"Nov", range:"1&ndash;30 Nov 2026", days:30,
+    spend:10594.70, calls:60, callSpend:5245.18, cpc:87.42,
+    webSpend:1188.62, webLeads:13,
+    waSpend:4160.90, waConvos:56,
+    impressions:115097, clicks:523,
+    reach:[82250,0], freq:[1.40,0],
+    daily:DAILY_NOV,
+    partNote:"<strong>The account went quiet on 6 November and has not spent since.</strong> Only six days "+
+      "of November delivered anything at all, for &#8377;10,594.70 in total &mdash; 6% of October. Pallavi "+
+      "Kiran spent nothing in November, and nothing has run on either account between 7 November and this "+
+      "snapshot on 20 December, six weeks later. All six days reconcile to the paisa.",
+    chartIntro:"Six delivering days, 1&ndash;6 November, then nothing. The top panel splits spend three ways "+
+      "now, because a <strong>WhatsApp campaign</strong> appears on the 4th and takes 39% of the month.",
+    findingTitle:"Six days, then the account stopped",
+    phases:[
+      {win:"October, whole month", big:"&#8377;69.45", det:"1,834 calls on &#8377;1,27,364 &mdash; 59 calls a day"},
+      {win:"1&ndash;6 November", big:"&#8377;87.42", det:"60 calls on &#8377;5,245 &mdash; 15 calls a day"}
+    ],
+    findingBody:
+      "<p class='prose'>November is too small to read as a trend &mdash; 60 calls on four delivering days "+
+      "&mdash; but two things in it matter. The first is that <strong>calls got dearer again</strong>: "+
+      "&#8377;87.42 each, against &#8377;69.45 in October and &#8377;59.99 across August. Only three "+
+      "call campaigns ran, all of them the &ldquo;Daily 500&rdquo; per-number ones, and all three stopped "+
+      "on the 4th.</p>"+
+      "<p class='prose'>The second is new: <strong>a WhatsApp campaign</strong>, "+
+      "<em>Halcyon | ABO | WhatsApp | 6 numbers | 700 each | Telangana regions</em>, started on the 4th and "+
+      "took <strong>&#8377;4,160.90 for 56 conversations, &#8377;74.30 each</strong>. That is a "+
+      "<strong>third result type</strong> on this account, alongside phone calls and website leads, and it "+
+      "is not comparable with either &mdash; a WhatsApp conversation is not a ring and not a form. It is "+
+      "shown as its own band in the spend chart and its own line below, and it is kept out of every "+
+      "per-call figure, exactly as the website-lead spend is.</p>"+
+      "<p class='prose'>On the face of it &#8377;74.30 for a conversation that someone actually replied to "+
+      "looks like the best thing on the account &mdash; it is cheaper than a placed call was in any month "+
+      "&mdash; but it is two days of data and nobody has run it since.</p>",
+    calls20:17, calls60:6,
+    funnelNote:"28.3% of November&rsquo;s 60 calls lasted twenty seconds and 10.0% a minute, which is close "+
+      "to September and better than October &mdash; but on 60 calls those percentages are four or five calls "+
+      "wide and should not be read as a recovery. Cost per twenty-second call was &#8377;308.54 and per "+
+      "minute-long call &#8377;874.20, both the dearest of any month on this page.",
+    campCalls:[
+      ["Halcyon | Call 7272897897 | TS+AP | Daily 500",1,"1&ndash;4",1814.55,14,6,2],
+      ["Halcyon | Call 7788091092 | TS only | Daily 500",1,"1&ndash;4",1795.88,22,7,2],
+      ["Halcyon | Call 094906 31010 | TS only | Daily 500",1,"1&ndash;4",1634.75,24,4,2]
+    ],
+    webTitle:"Website leads, and a new WhatsApp line",
+    webIntro:"One landing-page campaign ran, for two days. Below it sits something this report has not "+
+      "carried before: a <strong>WhatsApp campaign</strong>, whose result is a conversation someone replied "+
+      "to. Three different result types now run on this account and <strong>none of the three counts is "+
+      "comparable with the others</strong> &mdash; the event is named on every row.",
+    campWeb:[
+      ["Halcyon | Enquiry LP | Contact-good lead | Daily 1000","1&ndash;2",1188.62,"Contact-good lead (custom)",13],
+      ["Halcyon | ABO | WhatsApp | 6 numbers | 700 each | Telangana regions","4&ndash;6",4160.90,"WhatsApp conversation started",56]
+    ],
+    ageIntro:"Both accounts combined, call campaigns only &mdash; in November that means Pallavi Halcyon&rsquo;s "+
+      "three per-number campaigns and nothing else. On 60 calls the bands are too thin to compare with the "+
+      "earlier months; they are here for completeness.",
+    age:[["25&ndash;34",1933.52,20],["35&ndash;44",1383.66,18],["45&ndash;54",835.38,6],
+         ["55&ndash;64",571.91,11],["65+",520.71,5]]
   }
 };
 
@@ -829,13 +1045,14 @@ function buildCharts(){
   PAD_L=narrow?38:54;
   panels=[];
 
-  const spendMax=niceMax(Math.max(...D.map(r=>r[1]+r[3]+r[5])));
+  const wa=r=>r[10]||0;   /* WhatsApp spend: present from Nov 2026, absent on older rows */
+  const spendMax=niceMax(Math.max(...D.map(r=>r[1]+r[3]+r[5]+wa(r))));
   panels.push(drawPanel(document.getElementById("svg-spend"),{
     width:W,height:narrow?170:210,max:spendMax,
     ticks:[0,spendMax/4,spendMax/2,spendMax*3/4,spendMax],
     fmtTick:t=>t===0?"0":RS+(narrow?kInr(t):inr(t)),
     xLabels:false,
-    draw(svg,g){ D.forEach((r,i)=>stack(svg,g,[[r[1],"var(--s1)"],[r[3],"var(--s3)"],[r[5],"var(--s2)"]],i)); }
+    draw(svg,g){ D.forEach((r,i)=>stack(svg,g,[[r[1],"var(--s1)"],[r[3],"var(--s3)"],[wa(r),"var(--s4)"],[r[5],"var(--s2)"]],i)); }
   }));
 
   const callMax=niceMax(Math.max(...D.map(r=>r[2]+r[6])));
@@ -904,7 +1121,7 @@ function dayFromEvent(e,svg){
 function showTip(i,e){
   panels.forEach(p=>p.bands.forEach((b,k)=>b.setAttribute("opacity",k===i?1:0)));
   if(i<0||!e){ tip.dataset.on="0"; return; }
-  const r=M.daily[i], calls=r[2]+r[6], cs=r[1]+r[5], tot=cs+r[3];
+  const r=M.daily[i], calls=r[2]+r[6], cs=r[1]+r[5], wa=r[10]||0, tot=cs+r[3]+wa;
   const sw=c=>'<span class="swatch" style="background:'+c+'"></span>';
   tip.innerHTML='<div class="t-day">'+r[0]+" "+M.label+'</div><dl>'+
     "<dt>"+sw("var(--s1)")+"Halcyon calls</dt><dd>"+r[2]+"</dd>"+
@@ -914,6 +1131,8 @@ function showTip(i,e){
     "<dt>Cost per call</dt><dd>"+(calls?RS+inr2(cs/calls):"&mdash;")+"</dd>"+
     (r[3]>0?'<div class="t-rule"></div><dt>'+sw("var(--s3)")+"Website leads</dt><dd>"+r[4]+"</dd>"+
       "<dt>Website-lead spend</dt><dd>"+RS+inr(r[3])+"</dd>":"")+
+    (wa>0?'<div class="t-rule"></div><dt>'+sw("var(--s4)")+"WhatsApp chats</dt><dd>"+(r[11]||0)+"</dd>"+
+      "<dt>WhatsApp spend</dt><dd>"+RS+inr(wa)+"</dd>":"")+
     '<div class="t-rule"></div>'+
     "<dt>Total spent</dt><dd>"+RS+inr(tot)+"</dd></dl>";
   tip.dataset.on="1";
@@ -1006,7 +1225,7 @@ function renderTables(){
   document.getElementById("day-col").textContent=M.short;
   const T=[0,0,0,0,0,0,0,0];
   document.getElementById("day-rows").innerHTML=M.daily.map(r=>{
-    const cs=r[1]+r[5], calls=r[2]+r[6], tot=cs+r[3];
+    const cs=r[1]+r[5], calls=r[2]+r[6], tot=cs+r[3]+(r[10]||0);
     T[0]+=cs; T[1]+=calls; T[2]+=r[3]; T[3]+=r[4]; T[4]+=tot; T[5]+=r[7]; T[6]+=r[8]; T[7]+=r[9];
     return "<tr><td class='num'>"+r[0]+"</td><td class='num'>"+RS+inr2(cs)+"</td><td class='num'>"+calls+"</td>"+
       "<td class='num'>"+(calls?RS+inr2(cs/calls):"&mdash;")+"</td>"+
@@ -1051,6 +1270,7 @@ function renderNarrative(){
   document.getElementById("legend").innerHTML=
     '<span class="legend-item"><span class="swatch" style="background:var(--s1)"></span>Pallavi Halcyon &mdash; call ads</span>'+
     (M.webSpend>0?'<span class="legend-item"><span class="swatch" style="background:var(--s3)"></span>Pallavi Halcyon &mdash; website leads</span>':"")+
+    (M.waSpend>0?'<span class="legend-item"><span class="swatch" style="background:var(--s4)"></span>Pallavi Halcyon &mdash; WhatsApp</span>':"")+
     '<span class="legend-item"><span class="swatch" style="background:var(--s2)"></span>Pallavi Kiran &mdash; call ads</span>';
 }
 
