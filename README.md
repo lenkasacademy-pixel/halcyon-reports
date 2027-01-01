@@ -10,14 +10,19 @@ Client-facing report for **Halcyon Pain Management**, covering **both** ad accou
 Live: https://lenkasacademy-pixel.github.io/halcyon-reports/
 
 A single self-contained `index.html` with a **month tab bar** (August /
-September). Figures are baked into the `DAILY_AUG` / `DAILY_SEP` arrays and the
-`MONTHS` object near the bottom of the file — nothing calls the network.
+September / October / November). Figures are baked into the `DAILY_AUG` /
+`DAILY_SEP` / `DAILY_OCT` / `DAILY_NOV` arrays and the `MONTHS` object near the
+bottom of the file — nothing calls the network.
 
-**Scope: two tabs.** August 2026 (1–31, complete) and September 2026 (1–28).
-September stops at the last complete day — Meta keeps revising the most recent
-~48h, and the live part-day moves between calls minutes apart. Showing it would
-read as a collapse in spend that is not real. The range under each tab name is
-read off that month's own `DAILY_*` rows at load, so it cannot drift from them.
+**Scope: four tabs.** August 2026 (1–31), September (1–30), October (1–31) and
+November (1–6). Every day in every tab is settled; none of them is a part-day.
+**There is no December tab because there is no December data** — both accounts
+have been dark since 5 November 2026. The range under each tab name is read off
+that month's own `DAILY_*` rows at load, so it cannot drift from them.
+
+When a month *is* still live, it must still stop at the last complete day: Meta
+keeps revising the most recent ~48h and the part-day moves between calls minutes
+apart, which would read as a collapse in spend that is not real.
 
 ## What it shows
 
@@ -36,55 +41,82 @@ read off that month's own `DAILY_*` rows at load, so it cannot drift from them.
 
 ## Snapshot
 
-Frozen **29 Sep 2026, 11:15 am IST**, data window **1–28 September**. The
-six-day hold at the 22nd is over.
+Frozen **1 Jan 2027, 8:06 am IST**. Four months, all complete and settled.
 
-> **The Pallavi Kiran "coverage gap" was an archived campaign.** From 23 Sep the
-> Kiran campaign rows summed to only 33.8% of the account's spend. The missing
-> ₹31,740.53 was in `Halcyon | Calls — 4 Numbers | ABO | 22 Sep`
-> (`120251289083450425`), which ran 23–27 Sep and is now **ARCHIVED**. Archived
-> (and deleted) campaigns are **not returned by an unfiltered campaign listing** —
-> you must filter `effective_status IN [..., "ARCHIVED", "DELETED"]` to see them.
-> With it included, campaign rows equal the account's daily spend and impressions
-> on every day, both accounts, to the paisa.
->
-> **Its calls are derived.** Meta labels it a lead campaign (`results` indicator
-> `actions:lead`, "Not available"), though it is a call campaign. Calls =
-> `spend / cost_per_action_type:click_to_call_native_call_placed` (request the
-> plain `cost_per_action_type` field; the `:subtype` form is rejected). Every day
-> divides to a whole number: 76, 111, 102, 93, 87 = **469 calls**. The same check
-> reproduces `results` exactly on every other call campaign.
->
-> **Structural change on 28 Sep.** Pallavi Kiran spent ₹0 — every campaign on it
-> is paused or archived. On Pallavi Halcyon the old call campaigns are paused and
-> four new per-number call campaigns started (`Halcyon | Call 8585072072 / 7788091092
-> | TS only | All days`, `Halcyon | Call 7272897897 / 9490631010 | TS+AP | All days`),
-> plus a new website-lead campaign `Halcyon | Enquiry LP | Contact-good lead |
-> Mon–Sat 9–5` optimising a **custom conversion** (`offsite_conversion.custom.1564834054962652`)
-> — a fourth distinct lead event, kept out of cost per call.
->
-> Meta revised 21–22 Sep after publication (+₹107.66 in total, calls unchanged).
+| | August (1–31) | September (1–30) | October (1–31) | November (1–6) |
+|---|---|---|---|---|
+| Spent | ₹3,62,046.60 | ₹3,27,210.50 | ₹1,68,508.95 | ₹10,594.70 |
+| Calls placed | 5,144 | 4,539 | 1,834 | 60 |
+| Cost per call | **₹59.99** | **₹69.07** | **₹69.45** | **₹87.42** |
+| Lasted 20s+ | 1,448 (28.1%) · ₹213.12 | 1,328 (29.3%) · ₹236.07 | 442 (24.1%) · ₹288.15 | 17 (28.3%) · ₹308.54 |
+| Lasted 60s+ | 608 (11.8%) · ₹507.57 | 548 (12.1%) · ₹572.08 | 172 (9.4%) · ₹740.49 | 6 (10.0%) · ₹874.20 |
+| Pallavi Halcyon | ₹2,18,901.90 / 3,063 / ₹54.02 | ₹1,15,914.55 / 1,971 / ₹58.81 | ₹1,15,623.01 / 1,740 / ₹66.45 | ₹5,245.18 / 60 / ₹87.42 |
+| Pallavi Kiran | ₹1,43,144.70 / 2,081 / ₹68.79 | ₹1,97,583.42 / 2,568 / ₹76.94 | ₹11,741.08 / 94 / ₹124.90 | — (dark) |
 
-| | August (1–31) | September (1–28) |
-|---|---|---|
-| Spent | ₹3,62,046.60 | ₹3,04,514.33 |
-| Calls placed | 5,144 | 4,256 |
-| Cost per call | **₹59.99** | **₹69.65** |
-| Lasted 20s+ | 1,448 (28.1%) · ₹213.12 | 1,263 (29.7%) · ₹234.69 |
-| Lasted 60s+ | 608 (11.8%) · ₹507.57 | 525 (12.3%) · ₹564.60 |
-| Pallavi Halcyon | ₹2,18,901.90 / 3,063 / ₹54.02 | ₹98,833.40 / 1,688 / ₹58.55 |
-| Pallavi Kiran | ₹1,43,144.70 / 2,081 / ₹68.79 | ₹1,97,583.42 / 2,568 / ₹76.94 |
+Per-account rows are **call spend only**. Website-lead spend (₹13,712.53 in
+September, ₹41,144.86 in October, ₹1,188.62 in November) and the November
+WhatsApp spend (₹4,160.90) sit outside them and outside every per-call figure.
 
-(Both September account rows are **call spend only**; the ₹8,097.51 of
-website-lead spend — ₹4,123.35 on 1–3 Sep, ₹3,974.16 on 28 Sep — sits outside
-them. August's Pallavi Halcyon row is total spend, its cost per call call-only —
-that inconsistency is in the August figures as published.)
+### Both accounts stopped on 5 November
 
-Previous cut (1–22 Sep, published 28 Sep): ₹2,34,692.62 · 3,284 calls · ₹70.21.
+Pallavi Halcyon delivered 1–5 November and has spent nothing since; the 6th
+carries three WhatsApp conversations attributed back to earlier spend and no
+delivery of its own. Pallavi Kiran has not spent since 9 October. **December is
+empty on both accounts.** No campaign reports a delivery error and nothing in the
+activity data explains it, so it reads as a deliberate pause — but the report
+cannot tell a paused account from a broken one. Confirm before the next refresh.
 
-All figures are **ex-GST** (Meta bills 18% GST on top in India). Unlike
-`o2-reports`, this page does not show a GST-inclusive billed total — if the
-client asks for one, add it, don't silently change the per-call numbers.
+### A campaign was renamed under the report
+
+The campaign this report carried as `Halcyon | Call 8585072072 | TS only | All
+days` now reads **`Halcyon | Call 094906 31010 | TS only | All days`**. It is the
+same campaign id (`120255796887700348`) and its 28 September figures still match
+— 27 calls, ₹1,172.70 after settlement against the ₹1,168.72 published — so its
+history is carried forward under the new name rather than split. Unlike the
+Elixir case, there is no sign of a creative swap behind it: the spend, calls and
+day sums all line up. Watch for it anyway; a renamed number is easy to miss.
+
+### October is the month to read carefully
+
+Cost per call barely moved (₹69.07 → ₹69.45) but almost everything under it did.
+Spend halved, calls fell 60%, and **₹41,145 — 32% of the budget — went to the
+Enquiry LP website-lead campaigns, which produce no calls at all** (226
+custom-conversion leads at ₹182.06). Delivery also stopped twice inside the month:
+nothing at all on 17–20 or 25–28 October.
+
+The best line on either account since August is October's `Halcyon | ABO | Calls
+| 7788 + 7272 + 9490 | 600 each` — **525 calls at ₹37.11** over 9–24 October on
+about ₹1,800/day, more than a quarter of the month's calls. It carries the same
+quality trade as August's Age 35+ campaign, though: only 5.3% of its calls reach
+a minute. **Call quality fell in October overall** — 24.1% past twenty seconds
+against September's 29.3%, and the minute-long call jumped to ₹740.49 from
+₹572.08, the sharpest single-month rise recorded here.
+
+### November added a third result type
+
+From 4 November a **WhatsApp campaign** ran against six clinic numbers across the
+Telangana regions: ₹4,160.90 for **56 conversations started**, ₹74.30 each. That
+is neither a phone call nor a website lead, so it is carried in its own `campMsg`
+table and its own `msgSpend` / `msgConvs` fields, and is kept out of every
+cost-per-call and cost-per-lead figure. See *Three result types* below.
+
+### Reconciliation
+
+Campaign sums equal each account's own `level: "ad_account"` daily spend on
+**every day of September, October and November, to the paisa** — 63 delivering
+days across the two accounts. September 1–27 was re-verified against the account
+pull and is unchanged; only the 28th moved, settling up **₹21.14**.
+
+**One real mismatch, and it is Meta's own.** For two September campaigns the
+period-level `results` figure exceeds the sum of that campaign's *own daily*
+`results` rows: `ad set level 3 camp` reads 1,102 for the period but 1,099 across
+its days, and `new 3 ads 8585` 271 against 270. Spend matches exactly in both
+cases — it is only the call counts that differ, by **4 calls in 4,539 (0.09%)**.
+The page uses Meta's period figures for the campaign table, the funnel and the
+age table (which agree with each other at 4,539), so **the September day-table
+footer reads 4,535 — four fewer — and that is expected, not a build error.**
+October and November agree exactly on both paths. Do not "fix" this by editing a
+day row; if it ever grows beyond a handful of calls, re-pull and investigate.
 
 ## The findings
 
@@ -146,12 +178,19 @@ by far the cheapest placed calls (₹19.60) **and** the cheapest 20s calls
 so the headline number flatters it. In September, `7788- call ads-new` is the
 one to watch: 132 calls, only 8 past 60 seconds, at ₹1,825 each.
 
-## Two result types — do not merge them
+## Three result types — do not merge them
 
 **Call campaigns** report `results` with indicator
 `actions:click_to_call_native_call_placed` ("Phone calls placed"). There is no
 queryable `calls` field — `ads_get_field_context` returns `calls`,
 `call_confirm` and `click_to_call_*` as unknown. Same trap as `o2-reports`.
+
+**WhatsApp campaigns** (Pallavi Halcyon, from 4 Nov) report `results` with
+indicator `actions:onsite_conversion.messaging_conversation_started_7d`. A
+conversation started is not a call: ₹74.30 for a chat and ₹87.42 for a dial are
+different products at different prices, and adding them would flatter both. The
+page gives them their own table, their own `msgSpend` / `msgConvs` fields and
+their own colour in the spend chart, and excludes them everywhere else.
 
 **Website-lead campaigns** (Pallavi Halcyon only, from 10 Aug) each optimise for
 a *different* pixel event, so their counts are **not one comparable number**:
@@ -162,20 +201,38 @@ a *different* pixel event, so their counts are **not one comparable number**:
 | `Halcyon \| LP 7788 \| Website Leads` | `HContacted` |
 | `Halcyon \| LP 8585 \| Website Leads \| 7788` | `HEnquiry` |
 | `Halcyon \| LP 8585 \| Website Leads \| TEST - Copy` | `offsite_conversion.fb_pixel_lead` |
+| `Halcyon \| Enquiry LP \| Contact-good lead \| Mon–Sat 9–5` | `offsite_conversion.custom.1564834054962652` |
+| `Halcyon \| Enquiry LP \| Contact-good lead \| Daily 1000` | `offsite_conversion.custom.1564834054962652` |
 
 The page names the event on every row and keeps this spend **out of cost per
 call**. Blending it in reads ₹70.38 and overstates what a call costs — don't.
 
 ## Refreshing
 
-`DAILY_AUG` / `DAILY_SEP` rows are
+`DAILY_*` rows are
 `[day, a1CallSpend, a1Calls, a1WebSpend, a1WebLeads, a2CallSpend, a2Calls, impressions, reachSum, linkClicks]`
 where `a1` = Pallavi Halcyon, `a2` = Pallavi Kiran. `day` is the day of month.
+
+**A row may carry two more fields**, `msgSpend` and `msgConversations`, for the
+WhatsApp campaign that started in November. Months before it simply leave them
+off: the `msg(r)` and `msgN(r)` helpers read a missing index as 0, so every
+earlier total behaves exactly as it did. Day-total spend is
+`a1Call + a1Web + msg + a2Call`, and **messaging spend is deliberately absent from
+cost per call** — it buys a different thing.
 
 Everything else a tab shows — headline totals, narrative copy, campaign tables,
 age rows — lives in the `MONTHS` object keyed `aug` / `sep`. **To add a month,
 add a `DAILY_*` array and a `MONTHS` entry, then add one `<button class="tab">`
-with a matching `data-month`.** Nothing else is month-specific.
+with a matching `data-month`.** Nothing else is month-specific. A month with
+WhatsApp spend also needs `msgSpend`, `msgConvs`, `msgTitle`, `msgIntro` and
+`campMsg`; without `msgSpend` the WhatsApp section stays hidden on its own.
+
+**September's `webLeads` (67) runs four ahead of its day-table column (63)** on
+purpose: `Halcyon | LP 8585 | Website Leads` spent nothing all month and still
+carries four lagging HContacted events, which belong to no day. The campaign
+table shows them on their own row and the intro says so. The previous build
+folded them into the 1 September row, which made the day table add up but put
+four leads on a day that did not earn them; that has been undone.
 
 Pull with Meta MCP `ads_get_ad_entities`, `level: "campaign"`,
 `time_increment: "1"`, one call per account.
@@ -261,3 +318,6 @@ phone.
   and `\u20B9` in script (via the `RS` constant), dashes are entities/escapes. It
   renders correctly even when served without a charset header. Keep it that way.
 - Update the snapshot date in the masthead and in this README.
+- **Check both accounts for delivery before assuming a month exists.** October is
+  Pallavi Kiran's last month (5 days of it) and November is Pallavi Halcyon's last
+  (5 days). A month with no rows at all gets no tab — do not add an empty one.
